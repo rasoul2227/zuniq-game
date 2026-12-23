@@ -48,26 +48,7 @@ font-size:17px;margin:8px;
 <div class="coin" onclick="tap()">Z</div>
 <div id="gain">برای جمع‌آوری لمس کن!</div>
 
-<button onclick="invite()">دfunction invite(){
-  const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
-
-  if(!user){
-    alert("برای ساخت لینک، بازی را از تلگرام باز کن.");
-    return;
-  }
-
-  const link = "https://t.me/ZUNIQ_TapBot?startapp=ref_" + user.id;
-
-  if(navigator.share){
-    navigator.share({
-      title:"دعوت به ZUNIQ",
-      text:"بیا ZUNIQ بازی کنیم!",
-      url:link
-    });
-  }else{
-    prompt("لینک اختصاصی دعوت تو:",link);
-  }
-}عوت دوستان</button>
+<button onclick="invite()">دعوت دوستان</button>
 <button onclick="showStats()">آمار بازی</button>
 
 <script>
@@ -92,14 +73,26 @@ document.getElementById("gain").textContent="+1 Z";
 update();
 }
 
-function invite(){
-if(navigator.share){
-navigator.share({title:"ZUNIQ",text:"بازی ZUNIQ رو امتحان کن!"});
-}else{
-document.getElementById("gain").textContent="لینک دعوت به‌زودی اضافه می‌شود";
-}
-}
+ function invite(){
+  const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
 
+  if(!user){
+    alert("بازی را از داخل تلگرام باز کن");
+    return;
+  }
+
+  const link = "https://t.me/ZUNIQ_TapBot?startapp=ref_" + user.id;
+
+  if(navigator.share){
+    navigator.share({
+      title:"دعوت به ZUNIQ",
+      text:"با لینک من وارد بازی ZUNIQ شو!",
+      url:link
+    });
+  }else{
+    navigator.clipboard.writeText(link);
+    alert("لینک اختصاصی کپی شد");
+  }
 function showStats(){
 alert("مجموع امتیاز: "+score);
 }
