@@ -72,8 +72,7 @@ energy-=1;
 document.getElementById("gain").textContent="+1 Z";
 update();
 }
-
- function invite(){
+function invite(){
   const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
 
   if(!user){
@@ -85,15 +84,15 @@ update();
 
   if(navigator.share){
     navigator.share({
-      title: "دعوت به ZUNIQ",
-      text: "با لینک من وارد بازی ZUNIQ شو!",
-      url: link
+      title:"دعوت به ZUNIQ",
+      text:"با لینک من وارد بازی ZUNIQ شو!",
+      url:link
     });
-  } else {
+  }else{
     navigator.clipboard.writeText(link);
     alert("لینک اختصاصی کپی شد");
   }
- }
+}
 function showStats(){
 alert("مجموع امتیاز: "+score);
 }
