@@ -48,7 +48,26 @@ font-size:17px;margin:8px;
 <div class="coin" onclick="tap()">Z</div>
 <div id="gain">برای جمع‌آوری لمس کن!</div>
 
-<button onclick="invite()">دعوت دوستان</button>
+<button onclick="invite(function invite(){
+  const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+
+  if(!user){
+    alert("برای ساخت لینک، بازی را از تلگرام باز کن.");
+    return;
+  }
+
+  const link = "https://t.me/ZUNIQ_TapBot?startapp=ref_" + user.id;
+
+  if(navigator.share){
+    navigator.share({
+      title:"دعوت به ZUNIQ",
+      text:"بیا ZUNIQ بازی کنیم!",
+      url:link
+    });
+  }else{
+    prompt("لینک اختصاصی دعوت تو:",link);
+  }
+})">دعوت دوستان</button>
 <button onclick="showStats()">آمار بازی</button>
 
 <script>
