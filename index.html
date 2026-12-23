@@ -85,18 +85,19 @@ update();
 
   if(navigator.share){
     navigator.share({
-      title:"دعوت به ZUNIQ",
-      text:"با لینک من وارد بازی ZUNIQ شو!",
-      url:link
+      title: "دعوت به ZUNIQ",
+      text: "با لینک من وارد بازی ZUNIQ شو!",
+      url: link
     });
-  }else{
+  } else {
     navigator.clipboard.writeText(link);
     alert("لینک اختصاصی کپی شد");
   }
+ }
 function showStats(){
 alert("مجموع امتیاز: "+score);
 }
-
+ 
 setInterval(()=>{
 if(energy<100){energy++;update();}
 },1000);
