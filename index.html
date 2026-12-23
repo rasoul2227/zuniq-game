@@ -1,1 +1,95 @@
 
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUNIQ</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#080b16;color:white;
+font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:25px;color:#ffc928;font-size:32px;font-weight:bold}
+.balance{font-size:25px;margin:20px}
+.energy{color:#ffd43b;margin:20px}
+.coin{
+width:210px;height:210px;border-radius:50%;
+margin:35px auto;background:linear-gradient(145deg,#fff27a,#ffb600,#b66b00);
+border:8px solid #ffe77a;
+box-shadow:0 0 35px #ffbd00;
+display:flex;align-items:center;justify-content:center;
+font-size:110px;font-weight:bold;color:#754000;
+cursor:pointer;user-select:none;
+transition:transform .08s;
+}
+.coin:active{transform:scale(.92)}
+button{
+background:#222c49;color:#ffd43b;border:1px solid #d59d20;
+padding:14px 22px;border-radius:12px;
+font-size:17px;margin:8px;
+}
+</style>
+</head>
+<body>
+<header>🪙 ZUNIQ</header>
+<div>به دنیای ZUNIQ خوش آمدی 🚀</div>
+
+<div class="balance">
+موجودی: <span id="score">0</span> Z
+</div>
+
+<div class="energy">
+انرژی: <span id="energy">100</span> / 100
+</div>
+
+<div class="coin" onclick="tap()">Z</div>
+<div id="gain">برای جمع‌آوری لمس کن!</div>
+
+<button onclick="invite()">دعوت دوستان</button>
+<button onclick="showStats()">آمار بازی</button>
+
+<script>
+let score=Number(localStorage.score||0);
+let energy=Number(localStorage.energy||100);
+
+function update(){
+document.getElementById("score").textContent=score;
+document.getElementById("energy").textContent=energy;
+localStorage.score=score;
+localStorage.energy=energy;
+}
+
+function tap(){
+if(energy<=0){
+document.getElementById("gain").textContent="انرژی تمام شد!";
+return;
+}
+score+=1;
+energy-=1;
+document.getElementById("gain").textContent="+1 Z";
+update();
+}
+
+function invite(){
+if(navigator.share){
+navigator.share({title:"ZUNIQ",text:"بازی ZUNIQ رو امتحان کن!"});
+}else{
+document.getElementById("gain").textContent="لینک دعوت به‌زودی اضافه می‌شود";
+}
+}
+
+function showStats(){
+alert("مجموع امتیاز: "+score);
+}
+
+setInterval(()=>{
+if(energy<100){energy++;update();}
+},60000);
+
+update();
+</script>
+</body>
+</html>
